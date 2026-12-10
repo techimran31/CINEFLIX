@@ -1,0 +1,91 @@
+/* ==========================================================================
+   home.css - index.html (explore/home page)
+   ========================================================================== */
+
+/* hero banner */
+.cf-hero {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(248,68,100,.35), transparent 55%),
+    radial-gradient(ellipse at 85% 70%, rgba(120,60,200,.35), transparent 55%),
+    linear-gradient(120deg, #1b1b30, #3d1f3e 55%, #1f2532);
+  color: #fff; text-align: center; padding: 80px 20px;
+}
+.cf-hero h1 { font-weight: 800; font-size: 2.6rem; letter-spacing: .5px; }
+.cf-hero h1 span { color: var(--cf-red); }
+.cf-hero p { opacity: .85; margin-bottom: 24px; font-size: 1.05rem; }
+.cf-hero .cf-btn-lg { box-shadow: 0 8px 24px rgba(248,68,100,.4); }
+
+/* section heading row */
+.cf-section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; gap: 16px; }
+.cf-section-head h2 { font-weight: 700; margin: 0; }
+.cf-sub { color: var(--cf-muted); font-size: .9rem; margin: 4px 0 0; }
+.cf-view-all {
+  color: var(--cf-red); font-weight: 600; font-size: .92rem; white-space: nowrap;
+  border: 1.5px solid var(--cf-red); border-radius: 999px; padding: 7px 16px;
+  transition: all .15s;
+}
+.cf-view-all:hover { background: var(--cf-red); color: #fff; }
+.cf-view-all i { font-size: .75rem; margin-left: 4px; }
+
+/* ---------- recommended movie row: poster cards ---------- */
+.cf-movie-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+
+.cf-movie-card {
+  position: relative; display: block; border-radius: 14px; overflow: hidden;
+  background: var(--cf-card); box-shadow: 0 4px 16px rgba(0,0,0,.09);
+  transition: transform .2s ease, box-shadow .2s ease; text-decoration: none;
+}
+.cf-movie-card:hover { transform: translateY(-6px); box-shadow: 0 14px 32px rgba(0,0,0,.18); }
+.cf-movie-card .cf-poster { width: 100%; aspect-ratio: 2 / 3; border-radius: 0; }
+.cf-movie-card .cf-poster img { transition: transform .3s ease; }
+.cf-movie-card:hover .cf-poster img { transform: scale(1.06); }
+
+/* language + rating badges on the poster */
+.cf-lang-badge {
+  position: absolute; top: 10px; left: 10px; z-index: 2;
+  background: rgba(20,24,38,.78); color: #fff; font-size: .7rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 10px;
+  backdrop-filter: blur(4px);
+}
+.cf-rating-badge {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  background: var(--cf-red); color: #fff; font-size: .75rem; font-weight: 700;
+  border-radius: 999px; padding: 4px 9px; box-shadow: 0 2px 8px rgba(248,68,100,.45);
+}
+.cf-rating-badge i { font-size: .68rem; margin-right: 3px; }
+
+/* meta under the poster */
+.cf-movie-card .cf-movie-meta { padding: 12px 14px 14px; }
+.cf-movie-card .cf-movie-meta h3 {
+  font-size: .98rem; font-weight: 700; margin: 0 0 3px; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; color: var(--cf-text);
+}
+.cf-movie-card .cf-movie-meta p { font-size: .8rem; color: var(--cf-muted); margin: 0 0 8px; }
+.cf-movie-card .cf-format-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.cf-movie-card .cf-format-tags .cf-tag { font-size: .66rem; padding: 2px 8px; background: var(--cf-bg); color: var(--cf-text); }
+
+/* ---------- theatres near you: mini cards ---------- */
+.cf-theatre-mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.cf-theatre-mini {
+  display: flex; align-items: center; gap: 14px; background: #fff;
+  border: 1px solid #eceef5; border-radius: 14px; padding: 16px 18px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.06); text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s;
+}
+.cf-theatre-mini:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(0,0,0,.13); border-color: var(--cf-red); }
+.cf-theatre-mini-icon {
+  width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(248,68,100,.12), rgba(248,68,100,.25));
+  display: flex; align-items: center; justify-content: center;
+}
+.cf-theatre-mini-icon i { color: var(--cf-red); font-size: 1.2rem; }
+.cf-theatre-mini-info { flex: 1; min-width: 0; }
+.cf-theatre-mini-info h4 { font-size: .95rem; font-weight: 700; margin: 0 0 3px; color: var(--cf-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cf-theatre-mini-info p { font-size: .8rem; color: var(--cf-muted); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cf-theatre-mini-info p i { color: var(--cf-red); margin-right: 3px; }
+.cf-theatre-mini-cta {
+  color: var(--cf-red); font-weight: 700; font-size: .78rem; white-space: nowrap;
+  display: flex; align-items: center; gap: 5px;
+}
+.cf-theatre-mini-cta i { transition: transform .18s; }
+.cf-theatre-mini:hover .cf-theatre-mini-cta i { transform: translateX(3px); }

@@ -1,0 +1,270 @@
+/* ==========================================================================
+   booking.css - PHASE 6/8/9/10: showtimes, checkout, payment, ticket
+   ========================================================================== */
+
+/* PHASE 6: date tabs */
+.cf-date-row { display: flex; gap: 10px; margin-bottom: 26px; flex-wrap: wrap; }
+.cf-date {
+  border: 1px solid #d7dce5; background: #fff; border-radius: 8px;
+  padding: 10px 18px; font-weight: 600;
+}
+.cf-date.active { background: var(--cf-red); border-color: var(--cf-red); color: #fff; }
+
+/* PHASE 6: theatre + time list */
+.cf-theatre-row {
+  background: var(--cf-card); border-radius: var(--cf-radius);
+  box-shadow: 0 2px 10px rgba(0,0,0,.07); padding: 16px 20px; margin-bottom: 14px;
+}
+.cf-theatre-name { font-weight: 700; margin-bottom: 10px; }
+.cf-theatre-name small { display: block; color: var(--cf-muted); font-weight: 400; }
+.cf-time-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.cf-time-btn {
+  border: 1.5px solid #2fae6d; color: #1d7a53; border-radius: 6px;
+  padding: 7px 14px; font-size: .88rem; font-weight: 600;
+}
+.cf-time-btn:hover { background: #2fae6d; color: #fff; }
+
+/* PHASE 8: payment + ticket shared bits */
+.cf-method-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin: 14px 0 18px; }
+.cf-method {
+  border: 1.5px solid #d7dce5; background: #fff; border-radius: 8px; padding: 14px;
+  display: flex; align-items: center; gap: 10px; font-weight: 600;
+}
+.cf-method.active { border-color: var(--cf-red); color: var(--cf-red); }
+.cf-method i { font-size: 1.2rem; }
+
+/* PHASE 10: e-ticket */
+.cf-ticket {
+  background: var(--cf-card); border-radius: var(--cf-radius);
+  box-shadow: 0 4px 18px rgba(0,0,0,.12); max-width: 640px; margin: 0 auto; padding: 26px;
+  display: flex; gap: 22px; flex-wrap: wrap;
+}
+.cf-ticket-head { width: 100%; }
+.cf-ticket-head h2 { color: #1d7a53; font-weight: 800; }
+.cf-ticket-body { flex: 1; min-width: 260px; }
+
+/* fake QR block (PHASE 10) */
+.cf-qr {
+  width: 130px; height: 130px; background: #fff; border: 2px solid var(--cf-dark);
+  display: grid; grid-template-columns: repeat(10, 1fr); padding: 6px; gap: 1px; margin-top: 14px;
+}
+.cf-qr i { background: var(--cf-dark); border-radius: 1px; }
+
+/* my bookings list */
+.cf-booking-item { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; max-width: 760px; }
+.cf-booking-item p { color: var(--cf-muted); font-size: .85rem; margin: 4px 0 0; }
+.cf-booking-side { display: flex; align-items: center; gap: 14px; }
+.cf-booking-side span { font-weight: 600; }
+.cf-btn-outline.cf-booking-side,
+.cf-card .cf-btn-outline { border-color: var(--cf-red); color: var(--cf-red); }
+.cf-card .cf-btn-outline:hover { background: var(--cf-red); color: #fff; }
+
+/* ---------- payment page: attractive layout ---------- */
+#paymentWrap .cf-card {
+  max-width: 640px; margin: 0 auto; border-radius: 16px; padding: 28px 32px;
+  box-shadow: 0 10px 36px rgba(0,0,0,.12); border-top: 4px solid var(--cf-red);
+}
+#paymentWrap .cf-page-title {
+  text-align: center; font-size: 2rem;
+  background: linear-gradient(90deg, var(--cf-red), #ff9a44);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 24px;
+}
+#paymentWrap .cf-summary-row { padding: 10px 0; font-size: .95rem; }
+#paymentWrap .cf-total { border-top: 2px dashed #e3e5ef; margin-top: 6px; padding-top: 14px; font-size: 1.05rem; }
+#paymentWrap h4 { margin: 18px 0 10px; font-size: .92rem; text-transform: uppercase; letter-spacing: .06em; color: var(--cf-muted); }
+
+.cf-method-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cf-method {
+  display: flex; align-items: center; gap: 10px; text-align: left;
+  border: 1.5px solid #e0e3ee; background: #fff; border-radius: 12px;
+  padding: 13px 15px; cursor: pointer; font-family: inherit; font-size: .88rem;
+  color: var(--cf-text); font-weight: 600; transition: all .15s;
+}
+.cf-method:hover { border-color: var(--cf-red); color: var(--cf-red); }
+.cf-method.active {
+  border-color: var(--cf-red); background: rgba(248,68,100,.06); color: var(--cf-red);
+  box-shadow: 0 4px 14px rgba(248,68,100,.18);
+}
+.cf-method i { font-size: 1.05rem; width: 22px; text-align: center; }
+
+#payNow {
+  margin-top: 18px; padding: 14px; font-size: 1rem; border-radius: 12px;
+  background: linear-gradient(90deg, var(--cf-red), var(--cf-red-dark));
+  box-shadow: 0 8px 22px rgba(248,68,100,.4);
+}
+#payNow:hover { filter: brightness(1.07); }
+
+/* ---------- my bookings: attractive cards ---------- */
+.cf-booking-item {
+  display: flex; gap: 18px; align-items: center; padding: 18px 20px;
+  border-left: 4px solid #22a56d; border-radius: var(--cf-radius);
+  box-shadow: 0 3px 14px rgba(0,0,0,.08); margin-bottom: 16px;
+  transition: transform .18s, box-shadow .18s;
+}
+.cf-booking-item:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.13); }
+.cf-booking-item.cf-cancelled { border-left-color: var(--cf-red); opacity: .85; }
+
+.cf-booking-poster .cf-poster { width: 84px; aspect-ratio: 2/3; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.cf-booking-poster .cf-poster img { height: 100%; }
+
+.cf-booking-main { flex: 1; min-width: 0; }
+.cf-booking-main h3 { font-size: 1.05rem; font-weight: 700; margin: 0 0 6px; }
+.cf-booking-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .82rem; color: var(--cf-muted); }
+.cf-booking-meta i { color: var(--cf-red); margin-right: 4px; }
+.cf-status-badge {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 10px;
+  font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  border-radius: 999px; padding: 4px 12px;
+}
+.cf-status-badge.confirmed { background: rgba(34,165,109,.12); color: #1d7a53; }
+.cf-status-badge.cancelled { background: rgba(248,68,100,.12); color: var(--cf-red); }
+
+.cf-booking-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex-shrink: 0; }
+.cf-booking-ref { font-size: .75rem; color: var(--cf-muted); letter-spacing: .04em; }
+.cf-btn-cancel {
+  background: #fff; color: var(--cf-red); border: 1.5px solid var(--cf-red);
+  border-radius: 8px; padding: 8px 16px; font-size: .85rem; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  transition: all .15s;
+}
+.cf-btn-cancel:hover { background: var(--cf-red); color: #fff; }
+
+/* empty state */
+.cf-bookings-empty { text-align: center; padding: 46px 20px; border-radius: 16px; }
+.cf-bookings-empty i { font-size: 2.6rem; color: var(--cf-red); margin-bottom: 12px; }
+.cf-bookings-empty h3 { margin-bottom: 6px; }
+.cf-bookings-empty p { color: var(--cf-muted); margin-bottom: 18px; }
+
+/* cancelled e-ticket */
+.cf-cancelled-icon { color: var(--cf-red); }
+.cf-ticket.cf-ticket-cancelled { border: 2px solid var(--cf-red); }
+
+/* ---------- payment page: pretty input filling ---------- */
+.cf-input {
+  width: 100%; padding: 12px 14px; border: 1.5px solid #dde1ec; border-radius: 10px;
+  font-family: inherit; font-size: .92rem; outline: none; transition: border .15s, box-shadow .15s;
+  background: #fbfcff;
+}
+.cf-input:focus { border-color: var(--cf-red); box-shadow: 0 0 0 3px rgba(248,68,100,.12); background: #fff; }
+.cf-field label {
+  display: block; font-size: .78rem; font-weight: 700; color: var(--cf-muted);
+  text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px;
+}
+.cf-field label i { color: var(--cf-red); margin-right: 4px; }
+.cf-field-row { display: flex; gap: 12px; }
+.cf-field-row .cf-field { flex: 1; }
+
+/* save card toggle */
+.cf-save-card { display: flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--cf-muted); margin-top: 10px; cursor: pointer; }
+.cf-save-card input { accent-color: var(--cf-red); }
+
+/* mini credit card visual */
+.cf-card-visual {
+  width: 100%; max-width: 330px; aspect-ratio: 1.586; border-radius: 14px; margin: 4px 0 16px;
+  background: linear-gradient(125deg, #232a3b 0%, #3a2039 55%, var(--cf-red) 130%);
+  color: #fff; padding: 18px 20px; display: flex; flex-direction: column;
+  box-shadow: 0 10px 26px rgba(20,25,40,.35); position: relative; overflow: hidden;
+}
+.cf-card-visual::after {
+  content: ''; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+  background: rgba(255,255,255,.08); top: -80px; right: -60px;
+}
+.cf-card-chip { width: 40px; height: 30px; border-radius: 6px; background: linear-gradient(135deg, #f5d06f, #c9992e); margin-bottom: auto; }
+.cf-card-number { font-family: 'Courier New', monospace; font-size: 1.05rem; letter-spacing: 2px; }
+.cf-card-holder { display: flex; justify-content: space-between; margin-top: 12px; font-size: .72rem; letter-spacing: 1px; opacity: .85; }
+
+/* UPI app strip */
+.cf-upi-apps {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--cf-bg); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: .85rem;
+}
+.cf-upi-apps b { width: 28px; height: 28px; border-radius: 50%; color: #fff; display: inline-flex; align-items: center; justify-content: center; margin-left: 6px; }
+.cf-upi-apps .cf-app-icons b:nth-child(1) { background: #00b9f5; }
+.cf-upi-apps .cf-app-icons b:nth-child(2) { background: #5f259f; }
+.cf-upi-apps .cf-app-icons b:nth-child(3) { background: #1a73e8; }
+.cf-upi-apps .cf-app-icons b:nth-child(4) { background: #ff9900; }
+.cf-app-icons { display: flex; align-items: center; }
+
+/* wallets + banks tiles */
+.cf-wallet-grid, .cf-bank-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.cf-wallet-tile, .cf-bank-tile {
+  display: flex; align-items: center; gap: 9px; padding: 12px 14px; font-family: inherit;
+  border: 1.5px solid #e0e3ee; background: #fff; border-radius: 12px; cursor: pointer;
+  font-size: .85rem; font-weight: 600; color: var(--cf-text); transition: all .15s; text-align: left;
+}
+.cf-wallet-tile b, .cf-bank-tile b {
+  width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; color: #fff; font-size: .85rem;
+  display: inline-flex; align-items: center; justify-content: center; background: var(--wc, var(--bc, #888));
+}
+.cf-wallet-tile:hover, .cf-bank-tile:hover, .cf-wallet-tile.active, .cf-bank-tile.active {
+  border-color: var(--cf-red); background: rgba(248,68,100,.05);
+}
+
+/* pay later plans */
+.cf-plans { display: grid; gap: 10px; margin-bottom: 10px; }
+.cf-plan {
+  display: flex; align-items: center; gap: 12px; border: 1.5px solid #e0e3ee; border-radius: 12px;
+  padding: 12px 16px; cursor: pointer; transition: border .15s;
+}
+.cf-plan:has(input:checked) { border-color: var(--cf-red); background: rgba(248,68,100,.05); }
+.cf-plan input { accent-color: var(--cf-red); }
+.cf-plan strong { display: block; font-size: .9rem; }
+.cf-plan span { font-size: .78rem; color: var(--cf-muted); }
+
+/* redeem points card */
+.cf-points-card {
+  display: flex; align-items: center; gap: 14px; background: linear-gradient(120deg, rgba(248,68,100,.08), rgba(255,154,68,.12));
+  border: 1.5px dashed var(--cf-red); border-radius: 12px; padding: 14px 18px;
+}
+.cf-points-card > i { font-size: 1.6rem; color: var(--cf-red); }
+.cf-points-card strong { display: block; font-size: .95rem; }
+.cf-points-card span { font-size: .8rem; color: var(--cf-muted); }
+.cf-points-card > div { flex: 1; }
+.cf-switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
+.cf-switch input { opacity: 0; width: 0; height: 0; }
+.cf-switch span { position: absolute; inset: 0; background: #ccd2e0; border-radius: 999px; cursor: pointer; transition: background .2s; }
+.cf-switch span::after {
+  content: ''; position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #fff;
+  top: 3px; left: 3px; transition: left .2s; box-shadow: 0 1px 4px rgba(0,0,0,.3);
+}
+.cf-switch input:checked + span { background: var(--cf-red); }
+.cf-switch input:checked + span::after { left: 23px; }
+
+/* pay hints + secure note */
+.cf-pay-hint { font-size: .83rem; color: var(--cf-muted); margin: 4px 0 12px; }
+.cf-pay-hint i { color: var(--cf-red); margin-right: 4px; }
+.cf-secure-note {
+  display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px;
+  font-size: .8rem; color: var(--cf-muted);
+}
+.cf-secure-note i { color: #1d7a53; }
+
+/* ---------- coupons ---------- */
+.cf-coupon-box {
+  background: var(--cf-bg); border-radius: 12px; padding: 14px 16px; margin: 16px 0;
+}
+.cf-coupon-box h4 {
+  margin: 0 0 10px; font-size: .88rem; display: flex; align-items: center; gap: 7px;
+}
+.cf-coupon-box h4 i { color: var(--cf-red); }
+.cf-coupon-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.cf-coupon {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
+  border: 1.5px dashed #c9cede; background: #fff; border-radius: 10px; padding: 10px 12px;
+  cursor: pointer; font-family: inherit; position: relative; transition: all .15s;
+}
+.cf-coupon:hover { border-color: var(--cf-red); }
+.cf-coupon.applied { border-style: solid; border-color: #1d7a53; background: rgba(34,165,109,.07); }
+.cf-coupon-code { font-weight: 800; font-size: .88rem; letter-spacing: .06em; color: var(--cf-red); }
+.cf-coupon.applied .cf-coupon-code { color: #1d7a53; }
+.cf-coupon-desc { font-size: .75rem; color: var(--cf-muted); }
+.cf-coupon-action {
+  position: absolute; top: 10px; right: 10px; font-size: .68rem; font-weight: 700;
+  text-transform: uppercase; color: var(--cf-red);
+}
+.cf-coupon.applied .cf-coupon-action { color: #1d7a53; }
+
+/* discount summary row */
+.cf-discount { color: #1d7a53; }
+.cf-discount strong { color: #1d7a53; }

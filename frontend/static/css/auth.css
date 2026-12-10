@@ -1,0 +1,21 @@
+/* ==========================================================================
+   auth.css - PHASE 3: login / register / profile / contact forms
+   ========================================================================== */
+.cf-auth-card {
+  background: var(--cf-card); border-radius: var(--cf-radius);
+  box-shadow: 0 2px 12px rgba(0,0,0,.08); padding: 30px; max-width: 420px; margin: 0 auto;
+}
+.cf-auth-card h2 { font-weight: 700; margin-bottom: 18px; }
+
+.cf-field { margin-bottom: 14px; }
+.cf-field label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 5px; }
+.cf-field input, .cf-field textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid #d7dce5; border-radius: 6px; outline: none;
+}
+.cf-field input:focus, .cf-field textarea:focus { border-color: var(--cf-red); }
+.cf-field-row { display: flex; gap: 12px; }
+.cf-field-row .cf-field { flex: 1; }
+
+.cf-error { color: var(--cf-red); font-size: .85rem; min-height: 1.2em; }
+.cf-alt { text-align: center; margin-top: 14px; font-size: .9rem; color: var(--cf-muted); }
+.cf-alt a { color: var(--cf-red); font-weight: 600; }

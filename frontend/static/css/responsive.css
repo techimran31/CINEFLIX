@@ -1,0 +1,16 @@
+/* ==========================================================================
+   responsive.css - PHASE 2: mobile adjustments for the whole site
+   ========================================================================== */
+@media (max-width: 768px) {
+  .cf-navbar-inner { gap: 12px; }
+  .cf-search { order: 5; max-width: none; width: 100%; }
+
+  .cf-hero h1 { font-size: 1.7rem; }
+  .cf-hero { padding: 44px 16px; }
+  .cf-movie-grid, .cf-movie-row { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+  .cf-detail { padding: 18px; gap: 18px; }
+  .cf-poster-lg { width: 180px; }
+  .cf-seat-grid { grid-template-columns: repeat(10, 26px); gap: 5px; }
+  .cf-seat { width: 26px; height: 26px; font-size: .5rem; }
+  .cf-footer-inner { gap: 26px; }
+}

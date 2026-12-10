@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="hsl(340,75%,42%)"/><stop offset="0.55" stop-color="hsl(340,70%,22%)"/><stop offset="1" stop-color="hsl(340,80%,8%)"/>
+</linearGradient>
+<radialGradient id="r" cx="0.5" cy="0.3" r="0.9">
+<stop offset="0" stop-color="hsla(340,95%,70%,0.5)"/><stop offset="1" stop-color="hsla(340,95%,70%,0)"/>
+</radialGradient>
+</defs>
+<rect width="400" height="600" fill="url(#g)"/>
+<rect width="400" height="600" fill="url(#r)"/>
+<g fill="hsla(340,90%,85%,0.25)">
+<circle cx="50" cy="90" r="18"/><circle cx="100" cy="55" r="9"/><circle cx="350" cy="110" r="26"/><circle cx="315" cy="165" r="11"/><circle cx="70" cy="490" r="22"/><circle cx="345" cy="520" r="30"/><circle cx="200" cy="60" r="6"/>
+</g>
+<rect x="22" y="24" width="86" height="32" rx="16" fill="hsla(340,90%,80%,0.92)"/>
+<text x="65" y="46" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="hsl(340,80%,15%)">Telugu</text>
+<text x="200" y="255" text-anchor="middle" font-family="Georgia, serif" font-size="14" letter-spacing="5" fill="hsla(340,95%,90%,0.95)">Romance • Drama</text>
+<text x="200" y=320 text-anchor="middle" font-family="Arial Black, Arial" font-size="44" font-weight="900" fill="#ffffff" stroke="hsla(340,80%,5%,0.4)" stroke-width="1">RANABAALI</text>
+<rect x="120" y="470" width="160" height="40" rx="20" fill="none" stroke="hsla(340,90%,85%,0.7)" stroke-width="2"/>
+<text x="200" y="496" text-anchor="middle" font-family="Arial" font-size="14" letter-spacing="3" fill="hsla(340,95%,92%,0.95)">NOW SHOWING</text>
+</svg>

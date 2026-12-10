@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+/* ==========================================================================
+   style.css - PHASE 2: global theme (BookMyShow-inspired)
+   Dark navy header, red CTA color, white cards on light grey background.
+   ========================================================================== */
+:root {
+  --cf-dark: #1f2532;       /* header / footer background */
+  --cf-red: #f84464;        /* primary CTA */
+  --cf-red-dark: #d13a53;
+  --cf-bg: #f5f6fa;         /* page background */
+  --cf-card: #ffffff;
+  --cf-text: #2b3c56;
+  --cf-muted: #6c757d;
+  --cf-radius: 10px;
+}
+
+body {
+  background: var(--cf-bg);
+  color: var(--cf-text);
+  font-family: 'Poppins', 'Segoe UI', Roboto, Arial, sans-serif;
+  margin: 0;
+}
+
+main { min-height: 70vh; padding-bottom: 40px; }
+a { text-decoration: none; color: inherit; }
+
+/* ---------- buttons ---------- */
+.cf-btn-primary { background: var(--cf-red); color: #fff; border: none; padding: 8px 20px; border-radius: 6px; font-weight: 600; }
+.cf-btn-primary:hover { background: var(--cf-red-dark); color: #fff; }
+.cf-btn-primary:disabled { opacity: .5; }
+.cf-btn-outline { border: 1.5px solid #fff; color: #fff; background: transparent; padding: 6px 18px; border-radius: 6px; }
+.cf-btn-outline:hover { color: #fff; background: rgba(255,255,255,.15); }
+.cf-btn-lg { padding: 12px 34px; font-size: 1.05rem; }
+.cf-btn-block { width: 100%; }
+
+/* ---------- sections ---------- */
+.cf-section { max-width: 1150px; margin: 28px auto; padding: 0 20px; }
+.cf-page-title { font-weight: 700; margin-bottom: 18px; }
+.cf-empty { color: var(--cf-muted); padding: 30px 0; text-align: center; }
+
+/* ---------- generic card + summary rows (checkout, ticket, profile) ---------- */
+.cf-card {
+  background: var(--cf-card); border-radius: var(--cf-radius);
+  box-shadow: 0 2px 12px rgba(0,0,0,.08); padding: 24px; max-width: 640px; margin: 0 auto;
+}
+.cf-summary-row {
+  display: flex; justify-content: space-between; gap: 20px;
+  padding: 10px 0; border-bottom: 1px dashed #e3e6ee; font-size: .95rem;
+}
+.cf-summary-row.cf-total { border-bottom: none; font-size: 1.1rem; }
+.cf-summary-row.cf-total strong { color: var(--cf-red); }
+
+/* ---------- shared poster placeholder (no image assets needed) ---------- */
+.cf-poster {
+  --h: 210;
+  background: linear-gradient(160deg, hsl(var(--h),60%,38%), hsl(calc(var(--h) + 40),55%,22%));
+  border-radius: var(--cf-radius); color: #fff; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; aspect-ratio: 2/3; width: 100%;
+}
+.cf-poster span { font-size: 2.6rem; font-weight: 800; letter-spacing: 2px; opacity: .9; }
+.cf-poster em {
+  position: absolute; bottom: 0; left: 0; right: 0; padding: 6px 8px;
+  background: linear-gradient(transparent, rgba(0,0,0,.75));
+  font-style: normal; font-size: .8rem; text-align: center;
+}
+.cf-poster-lg { width: 260px; flex-shrink: 0; }
+.cf-poster-sm { width: 110px; border-radius: 8px; }
+
+/* ---------- footer ---------- */
+.cf-footer { background: var(--cf-dark); color: #cfd4e0; margin-top: 50px; padding: 34px 20px 10px; }
+.cf-footer-inner { max-width: 1150px; margin: 0 auto; display: flex; gap: 60px; flex-wrap: wrap; }
+.cf-footer h5, .cf-footer h6 { color: #fff; }
+.cf-footer span { color: var(--cf-red); }
+.cf-footer a { color: #aab2c5; font-size: .9rem; line-height: 1.9; }
+.cf-footer a:hover { color: #fff; }
+.cf-copy { text-align: center; border-top: 1px solid #2c3345; margin-top: 22px; padding-top: 14px; font-size: .8rem; color: #8d95a8; }
+
+/* ---------- booking language/format panel (showtimes.html) ---------- */
+.cf-booking-panel { max-width: 720px; margin: 0 auto 30px; padding: 26px 30px; }
+.cf-booking-panel h3 { margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.cf-booking-panel h3 i { color: var(--cf-red); }
+.cf-panel-group { margin-bottom: 20px; }
+.cf-panel-group h4 { font-size: .95rem; margin-bottom: 10px; color: var(--cf-muted); text-transform: uppercase; letter-spacing: .05em; }
+.cf-chip-btn {
+  border: 1.5px solid #d5d9e4; background: #fff; color: var(--cf-text); border-radius: 999px;
+  padding: 8px 18px; cursor: pointer; font-size: .9rem; font-family: inherit; transition: all .15s;
+}
+.cf-chip-btn:hover { border-color: var(--cf-red); color: var(--cf-red); }
+.cf-chip-btn.active { background: var(--cf-red); border-color: var(--cf-red); color: #fff; }
+.cf-chip-btn.cf-select-all { border-style: dashed; font-weight: 600; }
+.cf-selection-summary {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: #fff; border-radius: var(--cf-radius); padding: 12px 16px; margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06); font-weight: 600;
+}
+.cf-selection-summary i { color: var(--cf-red); }
+.cf-btn-sm { padding: 6px 14px; font-size: .85rem; margin-left: auto; }
+
+/* ---------- upcoming movies (movies.html) ---------- */
+.cf-upcoming-section { margin-top: 10px; }
+.cf-upcoming-title { font-size: 1.2rem; margin-bottom: 14px; padding-left: 4px; }
+.cf-upcoming-list { background: #fff; border-radius: var(--cf-radius); overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.cf-upcoming-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 20px; border-bottom: 1px solid #f0f1f6;
+}
+.cf-upcoming-item:last-child { border-bottom: none; }
+.cf-upcoming-item strong { font-size: .95rem; }
+.cf-upcoming-genres { font-size: .82rem; color: var(--cf-muted); }
+.cf-upcoming-date { color: var(--cf-red); font-size: .88rem; font-weight: 600; white-space: nowrap; }
+.cf-upcoming-date i { margin-right: 4px; }
+
+/* format tags on movie banner cards */
+.cf-format-tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 6px; }
+.cf-format-tags .cf-tag { font-size: .7rem; padding: 2px 8px; }
+
+/* ---------- poster images ---------- */
+.cf-poster img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+.cf-poster { overflow: hidden; }
+.cf-poster.cf-poster-lg img { border-radius: 10px; }
+
+/* ---------- modals (seat count, T&C) ---------- */
+.cf-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(20, 24, 38, .6); z-index: 250;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.cf-modal { max-width: 460px; width: 100%; padding: 26px 28px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.cf-modal h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.cf-modal h3 i { color: var(--cf-red); }
+.cf-count-row { justify-content: center; margin-bottom: 18px; }
+.cf-count-row .cf-chip-btn { width: 46px; height: 46px; padding: 0; font-size: 1.05rem; font-weight: 700; }
+.cf-price-head { font-size: .9rem; color: var(--cf-muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+.cf-price-list { background: var(--cf-bg); border-radius: 8px; padding: 6px 14px; margin-bottom: 10px; }
+.cf-price-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: .92rem; }
+.cf-price-row + .cf-price-row { border-top: 1px solid #e7e9f2; }
+.cf-price-row i { color: var(--cf-red); margin-right: 6px; }
+.cf-terms { padding-left: 20px; font-size: .9rem; line-height: 1.7; margin-bottom: 14px; }
+
+/* ---------- snacks page ---------- */
+.cf-snack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-bottom: 80px; }
+.cf-snack-card { padding: 20px; text-align: center; position: relative; }
+.cf-snack-card > i { font-size: 1.8rem; color: var(--cf-red); margin-bottom: 10px; }
+.cf-snack-card h4 { font-size: .95rem; min-height: 2.4em; }
+.cf-snack-price { display: block; font-weight: 700; color: var(--cf-red); margin-bottom: 12px; }
+.cf-qty-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.cf-qty-btn {
+  width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--cf-red);
+  background: #fff; color: var(--cf-red); font-size: 1.1rem; cursor: pointer; font-weight: 700;
+}
+.cf-qty-btn:hover { background: var(--cf-red); color: #fff; }
+.cf-snack-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
+  background: var(--cf-dark); color: #fff; padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.cf-snack-bar strong { color: #fff; }
+
+/* ---------- payment page ---------- */
+.cf-pay-split { display: flex; gap: 20px; align-items: flex-start; margin: 14px 0; flex-wrap: wrap; }
+.cf-pay-split .cf-field { flex: 1; min-width: 180px; }
+.cf-qr-box { text-align: center; }
+.cf-qr-box label { font-size: .85rem; color: var(--cf-muted); display: block; margin-bottom: 6px; }
+.cf-qr-static { margin: 0 auto; }
+.cf-method-body { padding: 14px 0; }
+
+/* movie cards carry overlay badges (language/rating) */
+.cf-movie-card { position: relative; }

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- ================================================================
+     register.html - Register | CineFlix
+     PHASE 2 + PHASE 3 (registration and login)
+     Purpose: Create a new CineFlix account; validation.js validates,
+     stores the account and auto-logs in, then goes to index.html.
+     ================================================================ -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | CineFlix</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/navbar.css">
+    <link rel="stylesheet" href="../static/css/auth.css">
+    <link rel="stylesheet" href="../static/css/responsive.css">
+</head>
+<body>
+    <!-- PHASE 2: NAVBAR -->
+    <header class="cf-navbar">
+        <div class="cf-navbar-inner">
+            <a class="cf-brand" href="index.html">CINE<span>FLIX</span></a>
+            <div class="cf-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="globalSearch" type="text" placeholder="Search for movies...">
+            </div>
+            <div class="cf-city">
+                <i class="fa-solid fa-location-dot"></i>
+                <select id="citySelect"></select>
+            </div>
+            <div class="cf-auth" id="authArea">
+                <a href="login.html" class="btn cf-btn-outline">Login</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- PHASE 3: registration form; validation.js handles submit -->
+        <section class="cf-section">
+            <div class="cf-auth-card">
+                <h2>Register</h2>
+                <form id="registerForm" novalidate>
+                    <div class="cf-field">
+                        <label>Full Name</label>
+                        <input type="text" id="regName" placeholder="Enter full name">
+                    </div>
+                    <div class="cf-field">
+                        <label>Email</label>
+                        <input type="email" id="regEmail" placeholder="Enter email">
+                    </div>
+                    <div class="cf-field">
+                        <label>Username</label>
+                        <input type="text" id="regUsername" placeholder="Choose a username">
+                    </div>
+                    <div class="cf-field">
+                        <label>Password</label>
+                        <input type="password" id="regPassword" placeholder="Min 6 characters">
+                    </div>
+                    <div class="cf-field">
+                        <label>Confirm Password</label>
+                        <input type="password" id="regConfirm" placeholder="Re-enter password">
+                    </div>
+                    <p class="cf-error" id="regError"></p>
+                    <button type="submit" class="btn cf-btn-primary cf-btn-block">Create Account</button>
+                    <p class="cf-alt">Already registered? <a href="login.html">Login</a></p>
+                </form>
+            </div>
+        </section>
+    </main>
+    <!-- PHASE 2: FOOTER -->
+    <footer class="cf-footer">
+        <div class="cf-footer-inner">
+            <div><h5>CINE<span>FLIX</span></h5><p>Book movie tickets seamlessly online.</p></div>
+            <div><h6>Quick Links</h6><a href="movies.html">Movies</a><br><a href="theatres.html">Theatres</a><br><a href="contact.html">Contact Us</a></div>
+            <div><h6>Support</h6><a href="my_bookings.html">My Bookings</a><br><a href="login.html">Login</a></div>
+        </div>
+        <p class="cf-copy">&copy; 2026 CineFlix. All rights reserved.</p>
+    </footer>
+<script src="../static/js/main.js"></script>
+<script src="../static/js/validation.js"></script>
+<script src="../static/js/chatbot.js"></script>
+<script src="../static/js/location.js"></script>
+</body>
+</html>

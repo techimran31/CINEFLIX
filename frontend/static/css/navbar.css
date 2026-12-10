@@ -1,0 +1,86 @@
+/* ==========================================================================
+   navbar.css - PHASE 2: BookMyShow-style dark navbar
+   ========================================================================== */
+.cf-navbar { background: var(--cf-dark); color: #fff; position: sticky; top: 0; z-index: 100; }
+.cf-navbar-inner {
+  max-width: 1250px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+}
+
+/* brand */
+.cf-brand { font-size: 1.35rem; font-weight: 800; color: #fff; letter-spacing: 1px; }
+.cf-brand span { color: var(--cf-red); }
+
+/* search box */
+.cf-search {
+  flex: 1; min-width: 200px; max-width: 420px; display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.12); border-radius: 6px; padding: 7px 12px;
+}
+.cf-search input { background: transparent; border: none; outline: none; color: #fff; width: 100%; }
+.cf-search input::placeholder { color: #9aa3b8; }
+
+/* city selector */
+.cf-city { display: flex; align-items: center; gap: 6px; }
+.cf-city i { color: var(--cf-red); }
+.cf-city select { background: transparent; color: #fff; border: none; outline: none; font-size: .95rem; }
+.cf-city option { color: #000; }
+
+/* nav links */
+.cf-links { display: flex; gap: 22px; }
+.cf-links a { color: #dfe3ee; font-size: .95rem; }
+.cf-links a:hover { color: #fff; }
+
+/* auth area */
+.cf-auth { display: flex; gap: 10px; align-items: center; }
+.cf-user-chip { color: #fff; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.cf-user-chip i { color: var(--cf-red); font-size: 1.3rem; }
+
+/* ---------- dropdowns (profile + location) ---------- */
+.cf-dropdown { position: relative; }
+.cf-dropdown-toggle {
+  background: rgba(255,255,255,.12); color: #fff; border: none; cursor: pointer;
+  border-radius: 6px; padding: 8px 12px; font-size: .95rem; display: flex;
+  align-items: center; gap: 8px; font-family: inherit;
+}
+.cf-dropdown-toggle:hover { background: rgba(255,255,255,.2); }
+.cf-dropdown-menu {
+  display: none; position: absolute; right: 0; top: calc(100% + 8px); min-width: 210px;
+  background: #fff; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  padding: 8px 0; z-index: 200; color: var(--cf-text);
+}
+.cf-dropdown.open .cf-dropdown-menu { display: block; }
+.cf-dropdown-menu a, .cf-city-option {
+  display: flex; align-items: center; gap: 10px; padding: 10px 16px;
+  color: var(--cf-text); text-decoration: none; font-size: .92rem; width: 100%;
+  border: none; background: none; cursor: pointer; text-align: left; font-family: inherit;
+}
+.cf-dropdown-menu a:hover, .cf-city-option:hover { background: var(--cf-bg); color: var(--cf-red); }
+.cf-dropdown-menu a i { width: 18px; color: var(--cf-muted); }
+.cf-dropdown-menu a:hover i { color: var(--cf-red); }
+.cf-dropdown-danger { color: var(--cf-red) !important; border-top: 1px solid #eee; margin-top: 6px; padding-top: 12px !important; }
+.cf-dropdown-title {
+  font-size: .75rem; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--cf-muted); padding: 10px 16px 4px;
+}
+.cf-loc-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 16px;
+  border: none; background: none; cursor: pointer; font-family: inherit;
+  color: var(--cf-red); font-weight: 600; font-size: .92rem; text-align: left;
+}
+.cf-loc-btn:hover { background: var(--cf-bg); }
+.cf-loc-btn i { width: 18px; }
+.cf-city-option.active::after { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; margin-left: auto; color: var(--cf-red); }
+.cf-loc-status { display: none; position: absolute; right: 0; top: calc(100% + 8px); }
+.cf-loc-status:not(:empty) {
+  display: block; position: static; padding: 6px 12px; font-size: .8rem; color: #fff; opacity: .85;
+}
+.cf-user-chip { border: none; background: none; font-family: inherit; cursor: pointer; }
+
+/* skip button (snacks page nav bar) */
+.cf-skip-btn {
+  background: transparent !important; color: #fff; border: 1.5px solid rgba(255,255,255,.5);
+  font-weight: 600; font-size: .9rem; padding: 8px 18px; border-radius: 8px;
+  display: inline-flex; align-items: center; gap: 7px; text-decoration: none; white-space: nowrap;
+}
+.cf-skip-btn:hover { background: var(--cf-red) !important; border-color: var(--cf-red); color: #fff; }
+.cf-skip-btn i { font-size: .75rem; }

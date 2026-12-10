@@ -1,0 +1,43 @@
+/* ==========================================================================
+   seat_selection.css - PHASE 7: seat selection and locking
+   ========================================================================== */
+
+/* legend */
+.cf-legend { display: flex; gap: 22px; margin-bottom: 20px; flex-wrap: wrap; font-size: .85rem; }
+.cf-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.cf-seat.demo { display: inline-block; width: 22px; height: 22px; cursor: default; }
+
+/* screen */
+.cf-screen {
+  max-width: 640px; margin: 0 auto 26px; text-align: center;
+  border-bottom: 4px solid var(--cf-dark); border-radius: 0 0 50% 50%;
+  padding: 8px; color: var(--cf-muted); font-size: .85rem;
+}
+
+/* seat blocks by category */
+.cf-seat-block { margin-bottom: 22px; }
+.cf-seat-block h4 { font-size: .9rem; color: var(--cf-muted); margin-bottom: 10px; }
+.cf-seat-grid {
+  display: grid; grid-template-columns: repeat(10, 34px);
+  gap: 8px; justify-content: center;
+}
+
+/* seat button states */
+.cf-seat {
+  width: 34px; height: 34px; border-radius: 6px 6px 3px 3px;
+  border: none; font-size: .6rem; font-weight: 700; color: #1d7a53; background: #d9f2e5;
+}
+.cf-seat.regular { background: #d9f2e5; color: #1d7a53; }
+.cf-seat.premium { background: #d7e6fb; color: #1a5fb4; }
+.cf-seat.recliner { background: #fde8ef; color: #c22e5d; }
+
+.cf-seat.selected { background: var(--cf-red); color: #fff; transform: scale(1.08); }
+.cf-seat.held { background: #e3e6ee; color: #9aa3b8; cursor: not-allowed; }
+.cf-seat.taken { background: #44495a; color: #9aa3b8; cursor: not-allowed; }
+
+/* sticky summary bar */
+.cf-seat-summary {
+  position: sticky; bottom: 0; background: #fff; border-top: 1px solid #e3e6ee;
+  max-width: 1150px; margin: 20px auto 0; padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}

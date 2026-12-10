@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- ================================================================
+     theatres.html - Theatres | CineFlix
+     PHASE 2 + PHASE 5 (city and theatre management)
+     Purpose: Partner theatres in the selected city; a theatre leads
+     to showtimes.html?movie=1 for browsing shows.
+     ================================================================ -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theatres | CineFlix</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/navbar.css">
+    <link rel="stylesheet" href="../static/css/movies.css">
+    <link rel="stylesheet" href="../static/css/responsive.css">
+</head>
+<body>
+    <!-- PHASE 2: NAVBAR -->
+    <header class="cf-navbar">
+        <div class="cf-navbar-inner">
+            <a class="cf-brand" href="index.html">CINE<span>FLIX</span></a>
+            <div class="cf-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="globalSearch" type="text" placeholder="Search for movies...">
+            </div>
+            <div class="cf-city">
+                <i class="fa-solid fa-location-dot"></i>
+                <select id="citySelect"></select>
+            </div>
+            <div class="cf-auth" id="authArea">
+                <a href="login.html" class="btn cf-btn-outline">Login</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- PHASE 5: theatres filtered by the selected city; location.js fills -->
+        <section class="cf-section">
+            <h2 class="cf-page-title">Partner Theatres</h2>
+            <div class="cf-city-label">
+                Showing theatres in <strong id="theatreCityLabel">your city</strong>
+            </div>
+            <div class="cf-theatre-grid" id="theatreGrid"></div>
+        </section>
+    </main>
+    <!-- PHASE 2: FOOTER -->
+    <footer class="cf-footer">
+        <div class="cf-footer-inner">
+            <div><h5>CINE<span>FLIX</span></h5><p>Book movie tickets seamlessly online.</p></div>
+            <div><h6>Quick Links</h6><a href="movies.html">Movies</a><br><a href="theatres.html">Theatres</a><br><a href="contact.html">Contact Us</a></div>
+            <div><h6>Support</h6><a href="my_bookings.html">My Bookings</a><br><a href="login.html">Login</a></div>
+        </div>
+        <p class="cf-copy">&copy; 2026 CineFlix. All rights reserved.</p>
+    </footer>
+<script src="../static/js/main.js"></script>
+<script src="../static/js/chatbot.js"></script>
+<script src="../static/js/location.js"></script>
+</body>
+</html>
