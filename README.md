@@ -69,3 +69,31 @@ State (selected city, movie, show, seats, bookings, login) is shared between pag
 > Note: pages use absolute `/static/...` asset paths, so open them through the
 > Django dev server (or any server that maps `/static/`), not by double-clicking
 > the HTML files.
+
+
+## Deploy to Render
+
+This repository keeps Django's `manage.py` inside `backend/`, while
+`requirements.txt` is at the repository root. Therefore, **do not set a Render
+Root Directory** (leave it blank / repository root).
+
+The included `render.yaml` configures the service. If entering settings
+manually, use:
+
+- **Root Directory:** leave blank
+- **Build Command:** `pip install -r requirements.txt && python backend/manage.py collectstatic --noinput`
+- **Start Command:** `python backend/manage.py migrate --run-syncdb --noinput && gunicorn --chdir backend config.wsgi:application --bind 0.0.0.0:$PORT`
+
+Set `DJANGO_SECRET_KEY` to a long random secret. Set `DJANGO_ALLOWED_HOSTS` to
+your exact Render hostname (for example, `cineflix-api.onrender.com`) instead
+of `*` after the first successful deployment. If using a Render PostgreSQL
+database, add its **internal** connection string as `DATABASE_URL`. For browser
+requests that submit Django forms over HTTPS, set `CSRF_TRUSTED_ORIGINS` to
+your frontend origin(s), including `https://`, separated by commas.
+
+The start command runs database migrations before starting Gunicorn. The
+project's app models currently do not include committed migration files, so
+Django's `migrate --run-syncdb` behavior is needed to create tables for
+unmigrated apps. If you add migrations later, create and commit them with
+`python backend/manage.py makemigrations` and then use the normal
+`python backend/manage.py migrate --noinput` deployment command.
