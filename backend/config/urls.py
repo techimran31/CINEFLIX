@@ -22,6 +22,7 @@ urlpatterns = [
 
     # Step 3: every frontend page, flat, served by its own filename
     path('', TemplateView.as_view(template_name='index.html'), name='home'),
+    path('index.html', TemplateView.as_view(template_name='index.html'), name='index'),
     path('movies.html', TemplateView.as_view(template_name='movies.html'), name='movies'),
     path('movie_details.html', TemplateView.as_view(template_name='movie_details.html'), name='movie_details'),
     path('theatres.html', TemplateView.as_view(template_name='theatres.html'), name='theatres'),
