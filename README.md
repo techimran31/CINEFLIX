@@ -1,99 +1,188 @@
-# CineFlix - Online Movie Ticket Booking Platform
+# 🎬 CineFlix – Online Movie Ticket Booking Platform
 
-CineFlix is a BookMyShow-style movie ticket booking web application built with Django and a pure HTML + Bootstrap frontend. Every page is fully connected into one booking flow.
 
-## User Flow (all pages connected)
+---
 
+## 🚀 Project Overview
+
+**CineFlix** is an online movie ticket booking platform designed to make movie discovery and ticket reservations simple and convenient.
+
+Users can explore movies, discover nearby theatres, check showtimes, select seats, and book movie tickets through an intuitive web interface.
+
+The platform combines a responsive frontend with a Django backend to provide a seamless movie-booking experience.
+
+## 🌐 Live Application
+
+**Live Website:** https://cineflix-wzus.onrender.com/
+
+**GitHub Repository:** https://github.com/techimran31/CINEFLIX
+
+## ✨ Key Features
+
+- 🎥 **Movie Discovery** – Explore available and recommended movies.
+- 🔍 **Movie Search** – Search for movies easily.
+- 📍 **Location Selection** – Find movie theatres based on location.
+- 🏢 **Theatre Discovery** – Explore nearby theatres.
+- 🕒 **Showtime Selection** – Browse available movie showtimes.
+- 💺 **Seat Selection** – Choose preferred seats.
+- 🎟️ **Ticket Booking** – Book movie tickets online.
+- 💳 **Payment Module** – Integrated booking payment workflow.
+- 👤 **User Authentication** – Login and registration functionality.
+- 📋 **My Bookings** – Access booking information.
+- 🤖 **Chatbot** – Interactive assistance.
+- 📱 **Responsive UI** – Designed for different screen sizes.
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| UI Framework | Bootstrap 5 |
+| Backend | Python, Django |
+| Database | Django-supported database |
+| Icons | Font Awesome |
+| Deployment | Render |
+| Web Server | Gunicorn |
+| Static Files | WhiteNoise |
+
+## 📂 Project Structure
+
+```text
+CINEFLIX/
+│
+├── backend/
+│   ├── config/
+│   │   ├── settings.py
+│   │   ├── urls.py
+│   │   └── wsgi.py
+│   │
+│   └── manage.py
+│
+├── frontend/
+│   ├── templates/
+│   │   └── index.html
+│   │
+│   └── static/
+│       ├── css/
+│       │   ├── style.css
+│       │   ├── navbar.css
+│       │   ├── home.css
+│       │   ├── movies.css
+│       │   ├── booking.css
+│       │   ├── auth.css
+│       │   └── responsive.css
+│       │
+│       ├── js/
+│       │   ├── main.js
+│       │   ├── movie_search.js
+│       │   ├── booking.js
+│       │   ├── payment.js
+│       │   ├── location.js
+│       │   └── chatbot.js
+│       │
+│       └── imgs/
+│           ├── logo.png
+│           └── movies/
+│
+├── requirements.txt
+└── README.md
 ```
-index.html (explore home)
-   └─> movies.html?genre=&q=            (browse/search movies)
-         └─> movie_details.html?movie=<id>
-               └─> showtimes.html?movie=<id>        (pick date + show time)
-                     └─> seat_selection.html?movie=<id>&show=<key>   (seat lock)
-                           └─> checkout.html        (order summary)
-                                 └─> payment.html   (simulated gateway)
-                                       └─> booking_confirmation.html?ref=<CF-XXXXXX>  (e-ticket + QR)
-my_bookings.html -> booking_confirmation.html (history)
-login.html / register.html / profile.html     (Phase 3 auth, guards my_bookings)
-theatres.html                                  (theatres by city)
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/techimran31/CINEFLIX.git
 ```
 
-State (selected city, movie, show, seats, bookings, login) is shared between pages via URL query parameters and localStorage (`main.js` is the shared data layer). Swap `CF_MOVIES`/`CF_THEATRES`/booking calls in `main.js` for the Django REST APIs to go live.
+### 2. Navigate to Project Directory
 
-## Folder Structure
+```bash
+cd CINEFLIX
+```
 
-- `frontend/templates/`: pure HTML pages (BookMyShow-style UI, purpose comments on every section).
-- `frontend/static/css/`: theme (`style.css`), navbar, and per-page styles.
-- `frontend/static/js/`: `main.js` (shared data + helpers) and one script per page.
-- `backend/`: Django project (accounts, movies, theatres, bookings, payments).
+### 3. Create a Virtual Environment
 
-## Development Phases
+```bash
+python -m venv .venv
+```
 
-| Phase | Scope | Key files |
-|-------|-------|-----------|
-| 1 | Django setup, MySQL connection | `backend/config/settings.py` (MySQL block included), `backend/manage.py` |
-| 2 | HTML + Bootstrap frontend | All `frontend/templates/*.html` + `static/css/` |
-| 3 | User registration and login | `backend/accounts/`, `login.html`, `register.html`, `profile.html`, `validation.js` |
-| 4 | Movie management | `backend/movies/`, `index.html`, `movies.html`, `movie_details.html`, `movie_search.js` |
-| 5 | City and theatre management | `backend/theatres/`, `theatres.html`, `location.js` |
-| 6 | Screens, seats and show timings | `backend/theatres/models.py` (Screen/Seat/Show), `showtimes.html`, `showtimes.js` |
-| 7 | Seat selection and locking | `BookedSeat` model, `seat_selection.html`, `seat_selection.js` |
-| 8 | Booking and checkout | `Booking` model, `checkout.html`, `my_bookings.html`, `booking.js` |
-| 9 | Payment integration | `backend/payments/`, `payment.html`, `payment.js` |
-| 10 | E-ticket and QR code | `booking_confirmation.html`, `booking.js` |
-| 11 | Admin and theatre partner dashboards | Django admin (`/admin/`), extend `accounts`/`theatres` |
-| 12 | Testing and deployment | `requirements.txt`, `config/wsgi.py` |
+### 4. Activate Virtual Environment
 
-## Setup Instructions
+**Windows:**
 
-1. **Virtual environment:**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate   # Windows: venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
+```bash
+.venv\Scripts\activate
+```
 
-2. **MySQL (Phase 1):** create a database `cineflix_db`, switch the `DATABASES`
-   block in `backend/config/settings.py` to the included MySQL version and run
-   `pip install mysqlclient`.
+### 5. Install Dependencies
 
-3. **Migrate and run:**
-   ```bash
-   cd backend
-   python manage.py migrate
-   python manage.py runserver
-   ```
-   Open http://127.0.0.1:8000/ - the pages are served by Django with
-   `/static/` mapped to `frontend/static/`.
+```bash
+pip install -r requirements.txt
+```
 
-> Note: pages use absolute `/static/...` asset paths, so open them through the
-> Django dev server (or any server that maps `/static/`), not by double-clicking
-> the HTML files.
+### 6. Apply Database Migrations
+
+```bash
+python backend/manage.py migrate
+```
+
+### 7. Collect Static Files
+
+```bash
+python backend/manage.py collectstatic --noinput
+```
+
+### 8. Run Development Server
+
+```bash
+python backend/manage.py runserver
+```
+
+Open your browser:
+
+```text
+http://127.0.0.1:8000/
+```
+
+## 🚀 Deployment
+
+CineFlix is deployed using **Render**.
+
+- Hosting Platform: Render
+- Backend Server: Gunicorn
+- Static File Management: WhiteNoise
+- Application Framework: Django
+
+**Production URL:** https://cineflix-wzus.onrender.com/
+
+## 🎯 Project Objectives
+
+- Build a user-friendly online movie ticket booking platform.
+- Develop a Django-based backend application.
+- Integrate frontend and backend technologies.
+- Implement movie discovery and booking workflows.
+- Create a responsive and interactive user interface.
+- Deploy a full-stack web application to a cloud platform.
+
+## 🔮 Future Enhancements
+
+- Real-time movie and theatre availability.
+- Secure payment gateway integration.
+- QR-code-based digital tickets.
+- Email and SMS booking notifications.
+- Personalized movie recommendations.
+- Advanced booking analytics.
+- Improved user dashboard.
+
+## 👨‍💻 Developer
+
+**Shaik Imran**
+
+GitHub: https://github.com/techimran31
+
+---
 
 
-## Deploy to Render
 
-This repository keeps Django's `manage.py` inside `backend/`, while
-`requirements.txt` is at the repository root. Therefore, **do not set a Render
-Root Directory** (leave it blank / repository root).
-
-The included `render.yaml` configures the service. If entering settings
-manually, use:
-
-- **Root Directory:** leave blank
-- **Build Command:** `pip install -r requirements.txt && python backend/manage.py collectstatic --noinput`
-- **Start Command:** `python backend/manage.py migrate --run-syncdb --noinput && gunicorn --chdir backend config.wsgi:application --bind 0.0.0.0:$PORT`
-
-Set `DJANGO_SECRET_KEY` to a long random secret. Set `DJANGO_ALLOWED_HOSTS` to
-your exact Render hostname (for example, `cineflix-api.onrender.com`) instead
-of `*` after the first successful deployment. If using a Render PostgreSQL
-database, add its **internal** connection string as `DATABASE_URL`. For browser
-requests that submit Django forms over HTTPS, set `CSRF_TRUSTED_ORIGINS` to
-your frontend origin(s), including `https://`, separated by commas.
-
-The start command runs database migrations before starting Gunicorn. The
-project's app models currently do not include committed migration files, so
-Django's `migrate --run-syncdb` behavior is needed to create tables for
-unmigrated apps. If you add migrations later, create and commit them with
-`python backend/manage.py makemigrations` and then use the normal
-`python backend/manage.py migrate --noinput` deployment command.
