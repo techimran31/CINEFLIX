@@ -5,7 +5,7 @@
 
 ## 🚀 Project Overview
 
-**CineFlix** is an online movie ticket booking platform designed to make movie discovery and ticket reservations simple and convenient.
+**CineFlix** is an online movie ticket booking platform designed to make movie discovery and ticket reservations simple and convenient.It helps users to book movie tickets without visiting to theaters
 
 Users can explore movies, discover nearby theatres, check showtimes, select seats, and book movie tickets through an intuitive web interface.
 
