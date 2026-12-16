@@ -201,6 +201,10 @@ function cfLockSeat(showKey, seatId) {
   holds.push({ seat: seatId, at: Date.now() });
   cfSet(cfHoldsKey(showKey), holds);
 }
+function cfUnlockSeat(showKey, seatId) {
+  var holds = cfGetHolds(showKey).filter(function (h) { return h.seat !== seatId; });
+  cfSet(cfHoldsKey(showKey), holds);
+}
 function cfUnlockAll(showKey) { localStorage.removeItem(cfHoldsKey(showKey)); }
 
 /* ---------- PHASE 6: build a deterministic show key + metadata */

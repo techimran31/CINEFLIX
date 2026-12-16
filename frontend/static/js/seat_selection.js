@@ -36,6 +36,13 @@ document.addEventListener('DOMContentLoaded', function () {
   var showKey = cfParam('show') || cfShowKey(movie.id, 1, 0, 0);
   var show = cfShowInfo(showKey);
   var seats = cfBuildSeats();
+  var savedFlow = cfGetFlow();
+  if (savedFlow && savedFlow.showKey === showKey && Array.isArray(savedFlow.seats)) {
+    SEAT.selection = savedFlow.seats.filter(function (id) {
+      return seats.some(function (seat) { return seat.id === id; });
+    }).slice(0, 6);
+    SEAT.maxSeats = SEAT.selection.length;
+  }
   /* deterministic "already sold" seats for demo purposes */
   var taken = seats.filter(function (s) { return (s.row.charCodeAt(0) * s.num) % 9 === 0; })
                    .map(function (s) { return s.id; });
@@ -107,7 +114,8 @@ document.addEventListener('DOMContentLoaded', function () {
         return '<div class="cf-seat-block"><h4>' + type + ' \u00B7 ' +
                cfMoney(CF_SEAT_PRICES[type]) + '</h4><div class="cf-seat-grid">' +
                rowsFor(type).map(function (s) {
-                 return cfSeatHTML(s, taken.indexOf(s.id) !== -1, held.indexOf(s.id) !== -1);
+                 return cfSeatHTML(s, taken.indexOf(s.id) !== -1,
+                   held.indexOf(s.id) !== -1 && SEAT.selection.indexOf(s.id) === -1);
                }).join('') + '</div></div>';
       }).join('') +
       /* sticky summary bar */
@@ -122,6 +130,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* seat click: toggle selection + hold it (PHASE 7 locking) */
   wrap.addEventListener('click', function (e) {
     if (e.target.id === 'changeCountBtn') {
+      SEAT.selection.forEach(function (id) { cfUnlockSeat(showKey, id); });
       SEAT.selection = []; SEAT.maxSeats = 0; cfClearFlow(); draw(); return;
     }
     var btn = e.target.closest('.cf-seat');
@@ -135,7 +144,10 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       SEAT.selection.push(id); cfLockSeat(showKey, id);
     }
-    else { SEAT.selection.splice(i, 1); }
+    else {
+      SEAT.selection.splice(i, 1);
+      cfUnlockSeat(showKey, id);
+    }
     draw();
   });
 
